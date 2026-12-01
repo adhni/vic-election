@@ -8,10 +8,12 @@
   // Hit testing uses a separate identity-transform canvas, independent of zoom/pan.
   const hit = document.createElement('canvas').getContext('2d');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let motionPreference = reduced.matches;
   let paused = reduced.matches, labels = true, speed = 1, selected = '', states = [], people = [], last = 0;
-  let mode = 'president', delegations;
+  let mode = 'president', delegations, hovered = '', cardAnchor = null, cardKey = '';
+  let dragOrigin = null;
   let view = {scale:1,x:0,y:0}, drag = null, moved = false;
-  const W=1200,H=730, red='#cb665b',blue='#628fbd';
+  const W=1200,H=730, red='#d28d83',blue='#88aac9';
   const radians = Math.PI/180, n=.5*(Math.sin(29.5*radians)+Math.sin(45.5*radians));
   const C=Math.cos(29.5*radians)**2+2*n*Math.sin(29.5*radians);
   const rho0=Math.sqrt(C-2*n*Math.sin(38*radians))/n;
@@ -57,35 +59,47 @@
     return s;
   }
   function area(r){return r.reduce((sum,p,i)=>{const q=r[(i+1)%r.length];return sum+p[0]*q[1]-q[0]*p[1];},0)/2;}
-  function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);render(0);}
+  function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);render(0);positionCard();}
   function base(){const k=Math.min(canvas.width/W,canvas.height/H);ctx.setTransform(k,0,0,k,(canvas.width-W*k)/2,(canvas.height-H*k)/2);ctx.translate(view.x,view.y);ctx.scale(view.scale,view.scale);}
   const skins=['#d9a47d','#ae7653','#79503b','#e8bfa0','#5e4032'];
-  function human(p,t){
-    const stride=Math.sin(p.phase),size=p.size;ctx.save();ctx.translate(p.x,p.y);ctx.scale(size,size);
-    ctx.fillStyle='#233d4933';ctx.beginPath();ctx.ellipse(0,1,2.9,1.2,0,0,Math.PI*2);ctx.fill();
-    ctx.lineCap='round';ctx.lineWidth=1.3;ctx.strokeStyle='#253748';
+  function human(p){
+    const stride=p.pauseFor>0?0:Math.sin(p.phase),size=p.size;ctx.save();ctx.translate(p.x,p.y);ctx.scale(size,size);
+    ctx.fillStyle='#233d491c';ctx.beginPath();ctx.ellipse(0,1,2.9,1.2,0,0,Math.PI*2);ctx.fill();
+    ctx.lineCap='round';ctx.lineWidth=1.5;ctx.strokeStyle='#273647';
     ctx.beginPath();ctx.moveTo(-.8,-3.8);ctx.lineTo(-1+stride*.9,.1);ctx.moveTo(.8,-3.8);ctx.lineTo(1-stride*.9,.1);ctx.stroke();
     ctx.strokeStyle=p.skin;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-1.9,-7);ctx.lineTo(-2.3-stride*.65,-3.7);ctx.moveTo(1.9,-7);ctx.lineTo(2.3+stride*.65,-3.7);ctx.stroke();
-    ctx.fillStyle=partyColors[p.party];ctx.fillRect(-1.6,-8,3.2,4.6);
-    if(p.backpack){ctx.fillStyle=p.party==='Democratic'?'#163a59':p.party==='Independent'?'#4b2d65':'#672c31';ctx.fillRect(-1,-7.4,2,2.6);}
+    ctx.fillStyle=partyColors[p.party];ctx.fillRect(-1.85,-8.2,3.7,4.9);
+    ctx.fillStyle='#ffffff50';ctx.fillRect(-1.5,-8,2.9,.65);
+    if(p.backpack){ctx.fillStyle=p.party==='Democratic'?'#163a59':p.party==='Independent'?'#4b2d65':'#672c31';ctx.fillRect(-.8,-7.2,1.6,2.4);}
     ctx.fillStyle=p.skin;ctx.beginPath();ctx.ellipse(0,-10,1.5,1.8,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#362d29';ctx.beginPath();ctx.ellipse(0,-11,1.5,.8,0,Math.PI,Math.PI*2);ctx.fill();ctx.restore();
   }
   function render(dt){
     ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);base();
-    for(const s of states){ctx.fillStyle=s.blue?blue:red;ctx.globalAlpha=selected&&selected!==s.code?.4:1;ctx.fill(s.path,'evenodd');ctx.strokeStyle='#f5f8f8';ctx.lineWidth=1.4/view.scale;ctx.stroke(s.path);}
+    const active=selected||hovered;
+    for(const s of states){
+      const target=active&&active!==s.code?.68:1;
+      s.emphasis=reduced.matches?target:(s.emphasis??1)+(target-(s.emphasis??1))*Math.min(1,dt?dt*12:1);
+      ctx.fillStyle=s.blue?blue:red;ctx.globalAlpha=s.emphasis;ctx.fill(s.path,'evenodd');
+      ctx.strokeStyle='#f5f8f8';ctx.lineWidth=1.2/view.scale;ctx.stroke(s.path);
+    }
     ctx.globalAlpha=1;
-    if(selected){const s=states.find(s=>s.code===selected);ctx.strokeStyle='#183f50';ctx.lineWidth=2.5/view.scale;ctx.stroke(s.path);}
     for(const p of people){
-      if(!paused&&dt){p.phase+=dt*8*speed;const step=dt*6*speed;let x=p.x+Math.cos(p.angle)*step,y=p.y+Math.sin(p.angle)*step;
-        if(canMove(p,x,y)){p.x=x;p.y=y;p.angle+=(Math.random()-.5)*.12;}else p.angle+=Math.PI*(.6+Math.random()*.8);
+      if(!paused&&dt){
+        if(p.pauseFor>0){p.pauseFor=Math.max(0,p.pauseFor-dt*speed);continue;}
+        p.wanderFor-=dt*speed;
+        if(p.wanderFor<=0){p.wanderFor=3+Math.random()*7;p.turnRate=(Math.random()-.5)*.45;if(Math.random()<.3){p.pauseFor=.6+Math.random()*1.4;continue;}}
+        p.phase+=dt*8*speed;p.angle+=p.turnRate*dt*speed;
+        const step=dt*6*speed,x=p.x+Math.cos(p.angle)*step,y=p.y+Math.sin(p.angle)*step;
+        if(canMove(p,x,y)){p.x=x;p.y=y;}else p.angle+=Math.PI*(.6+Math.random()*.8);
       }
     }
-    people.sort((a,b)=>a.y-b.y);for(const p of people){ctx.globalAlpha=selected&&selected!==p.state.code?.35:1;ctx.save();ctx.clip(p.state.path,'evenodd');human(p);ctx.restore();}ctx.globalAlpha=1;
-    if(labels){ctx.textAlign='center';ctx.textBaseline='middle';for(const s of states){ctx.font='bold 10px Arial';ctx.strokeStyle='#f3f7f8';ctx.lineWidth=3;const [x,y]=s.label;ctx.strokeText(s.code,x,y+9);ctx.fillStyle='#243e4b';ctx.fillText(s.code,x,y+9);}}
-    ctx.font='10px Arial';ctx.fillStyle='#526f7b';ctx.textAlign='left';ctx.fillText('ALASKA',100,681);ctx.fillText('HAWAII',340,681);ctx.fillText('WASHINGTON, DC',536,660);
+    people.sort((a,b)=>a.y-b.y);for(const p of people){ctx.globalAlpha=active&&active!==p.state.code?.5:1;ctx.save();ctx.clip(p.state.path,'evenodd');human(p);ctx.restore();}ctx.globalAlpha=1;
+    if(active){const s=states.find(s=>s.code===active);if(s){ctx.strokeStyle='#244956';ctx.lineWidth=2/view.scale;ctx.stroke(s.path);}}
+    if(labels){ctx.textAlign='center';ctx.textBaseline='middle';for(const s of states){ctx.globalAlpha=active&&active!==s.code?.55:1;ctx.font=`${active===s.code?'bold':'500'} 11px Arial`;ctx.strokeStyle='#f3f7f899';ctx.lineWidth=2.5;const [x,y]=s.label;ctx.strokeText(s.code,x,y+9);ctx.fillStyle='#243e4b';ctx.fillText(s.code,x,y+9);}}
+    ctx.globalAlpha=1;ctx.font='10px Arial';ctx.fillStyle='#526f7b';ctx.textAlign='left';ctx.fillText('ALASKA',100,681);ctx.fillText('HAWAII',340,681);ctx.fillText('WASHINGTON, DC',536,660);
   }
-  function tick(t){const dt=last?Math.min((t-last)/1000,.05):0;last=t;render(dt);requestAnimationFrame(tick);}
-  const partyColors={Republican:'#9b302d',Democratic:'#205b9b',Independent:'#75469a'};
+  function tick(t){syncMotionPreference();const dt=last?Math.min((t-last)/1000,.05):0;last=t;render(dt);requestAnimationFrame(tick);}
+  const partyColors={Republican:'#c33131',Democratic:'#1562bf',Independent:'#7e40bd'};
   const modes={
     president:{total:538,unit:'electoral vote',majority:270,source:'https://www.archives.gov/electoral-college/2024',sourceName:'National Archives',description:'The 2024 presidential election, brought to life. Each state takes its winner’s color. Its electoral votes become people, wandering within its borders.',note:'State color shows the 2024 statewide presidential winner. Maine split 3 Harris / 1 Trump; Nebraska split 4 Trump / 1 Harris. Each shirt shows the party receiving that electoral vote.'},
     house:{total:435,unit:'House seat',majority:218,source:'https://history.house.gov/Congressional-Overview/Profiles/119th/',sourceName:'U.S. House · 119th Congress',description:'All 435 voting House seats won in the 2024 election, one person per seat. Shirts show the representative’s party; state colors still show the 2024 presidential winner.',note:'House delegations reflect the 2024 election outcome: 220 Republicans and 215 Democrats. Later vacancies and special elections are excluded. DC and territorial nonvoting delegates are excluded.'},
@@ -111,7 +125,7 @@
     const config=modes[mode],totals={Republican:0,Democratic:0,Independent:0};
     for(const s of states)for(const [party,count] of Object.entries(counts(s))){
       totals[party]+=count;
-      for(let i=0;i<count;i++){const [x,y]=point(s);people.push({state:s,x,y,party,angle:Math.random()*Math.PI*2,phase:Math.random()*Math.PI*2,size:.8+Math.random()*.25,skin:skins[Math.floor(Math.random()*skins.length)],backpack:Math.random()<.25});}
+      for(let i=0;i<count;i++){const [x,y]=point(s);people.push({state:s,x,y,party,angle:Math.random()*Math.PI*2,phase:Math.random()*Math.PI*2,size:(mode==='senate'?1.25:1)+Math.random()*.2,pauseFor:0,wanderFor:3+Math.random()*7,turnRate:0,skin:skins[Math.floor(Math.random()*skins.length)],backpack:Math.random()<.25});}
     }
     const expected=mode==='president'?[312,226,0]:mode==='house'?[220,215,0]:[53,45,2];
     if(people.length!==config.total||['Republican','Democratic','Independent'].some((p,i)=>totals[p]!==expected[i]))throw Error('Delegation count mismatch');
@@ -128,25 +142,105 @@
     document.title=`${config.total} people · ${mode==='president'?'President':mode==='house'?'House':'Senate'} · America 2024`;
     select(selected);
   }
+  function stateAt(event){
+    const p=screen(event),x=(p[0]-view.x)/view.scale,y=(p[1]-view.y)/view.scale;
+    return [...states].reverse().find(s=>inside(s,x,y))?.code||'';
+  }
+  function positionCard(){
+    const card=$('state-card');if(card.hidden)return;
+    const wrap=$('map-wrap').getBoundingClientRect(),s=states.find(s=>s.code===(selected||hovered));
+    if(!s)return;
+    const k=Math.min(wrap.width/W,wrap.height/H);
+    const anchor=cardAnchor||[(wrap.width-W*k)/2+(s.label[0]*view.scale+view.x)*k,(wrap.height-H*k)/2+(s.label[1]*view.scale+view.y)*k];
+    const width=card.offsetWidth,height=card.offsetHeight,gap=18,pad=12;
+    let x=anchor[0]+gap,y=anchor[1]-30;
+    if(x+width>wrap.width-pad)x=anchor[0]-width-gap;
+    if(wrap.width<600){x=pad;y=wrap.height-height-pad;}
+    card.style.left=`${Math.max(pad,Math.min(x,wrap.width-width-pad))}px`;
+    card.style.top=`${Math.max(pad,Math.min(y,wrap.height-height-pad))}px`;
+  }
+  function updateCard(){
+    const code=selected||hovered,card=$('state-card'),s=states.find(s=>s.code===code);
+    card.hidden=!s;
+    if(!s){cardKey='';return;}
+    const key=`${mode}:${code}:${Boolean(selected)}`;
+    if(cardKey!==key){
+      cardKey=key;
+      const c=counts(s),total=Object.values(c).reduce((a,b)=>a+b,0);
+      card.classList.toggle('is-pinned',Boolean(selected));
+      $('clear-state').hidden=!selected;
+      $('card-context').textContent=selected?'PINNED STATE':'STATE SPOTLIGHT';
+      $('card-name').textContent=s.name;$('card-code').textContent=s.code;
+      $('card-winner').textContent=`2024 president · ${s.blue?'Harris':'Trump'}`;
+      $('card-winner').dataset.party=s.blue?'Democratic':'Republican';
+      $('card-total').textContent=total;
+      $('card-unit').textContent=`${modes[mode].unit}${total===1?'':'s'}`;
+      $('card-parties').replaceChildren();
+      for(const [party,count] of Object.entries(c)){
+        if(!count)continue;
+        const row=document.createElement('div'),label=document.createElement('span'),number=document.createElement('strong');
+        row.className='card-party';row.dataset.party=party;label.textContent=party;number.textContent=count;row.append(label,number);$('card-parties').append(row);
+      }
+      if(!total){const note=document.createElement('p');note.textContent=mode==='senate'?'DC has no senators.':'Nonvoting delegates are excluded.';$('card-parties').append(note);}
+      $('card-hint').textContent=selected?($('map-wrap').getBoundingClientRect().width<600?'Tap another state, or close to clear':'Esc to clear · click another state to switch'):'Click or tap to pin this state';
+    }
+    positionCard();
+  }
+  function hover(event){
+    if(selected)return;
+    const code=stateAt(event),r=canvas.getBoundingClientRect();
+    cardAnchor=[event.clientX-r.left,event.clientY-r.top];
+    hovered=code;canvas.style.cursor=code?'pointer':'grab';updateCard();
+  }
+  function clearState(){hovered='';cardAnchor=null;canvas.style.cursor='grab';select('');}
   function select(code){
-    selected=code;$('state').value=code;const s=states.find(s=>s.code===code);
+    selected=code;hovered='';$('state').value=code;const s=states.find(s=>s.code===code);
     $('state-detail').replaceChildren();const h=document.createElement('h2'),p=document.createElement('p');
     const c=s?counts(s):{},total=Object.values(c).reduce((a,b)=>a+b,0);
     h.textContent=s?`${s.name} · ${total} people`:'Every seat has a place.';
     p.textContent=s?`2024 presidential winner: ${s.blue?'Kamala Harris':'Donald Trump'}. ${total?`${c.Republican||0} Republican · ${c.Democratic||0} Democratic${c.Independent?` · ${c.Independent} Independent`:''} ${mode==='president'?'electoral votes':'seats'}.`:mode==='senate'?'DC has no senators.':'DC has no voting House representative; its nonvoting delegate is excluded.'}`:'Select a state to see its delegation. Map color always shows its 2024 presidential winner.';
-    $('state-detail').append(h,p);render(0);
+    $('state-detail').append(h,p);updateCard();render(0);
   }
   function motion(){ $('pause').textContent=paused?'Resume motion':'Pause motion';$('pause').setAttribute('aria-pressed',String(paused));$('motion-label').textContent=paused?'THE ELECTORATE AT REST':'THE ELECTORATE IN MOTION';$('motion-dot').style.background=paused?'#899ba2':'#40866c';}
   $('view').onchange=e=>setMode(e.target.value);
-  $('pause').onclick=()=>{paused=!paused;motion();};$('labels').onchange=e=>{labels=e.target.checked;render(0);};$('speed').oninput=e=>speed=Number(e.target.value);$('state').onchange=e=>select(e.target.value);
+  $('pause').onclick=()=>{paused=!paused;motion();};$('labels').onchange=e=>{labels=e.target.checked;render(0);};$('speed').oninput=e=>speed=Number(e.target.value);$('state').onchange=e=>{cardAnchor=null;select(e.target.value);};
+  $('clear-state').onclick=clearState;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')clearState();});
   function screen(e){const r=canvas.getBoundingClientRect(),k=Math.min(r.width/W,r.height/H);return [(e.clientX-r.left-(r.width-W*k)/2)/k,(e.clientY-r.top-(r.height-H*k)/2)/k];}
-  function zoom(f,at=[W/2,H/2]){const old=view.scale,next=Math.max(1,Math.min(5,old*f));view.x=at[0]-(at[0]-view.x)*next/old;view.y=at[1]-(at[1]-view.y)*next/old;view.scale=next;if(next===1)view={scale:1,x:0,y:0};render(0);}
-  $('zoom-in').onclick=()=>zoom(1.3);$('zoom-out').onclick=()=>zoom(1/1.3);$('reset').onclick=()=>{view={scale:1,x:0,y:0};select('');};
+  function zoom(f,at=[W/2,H/2]){const old=view.scale,next=Math.max(1,Math.min(5,old*f));view.x=at[0]-(at[0]-view.x)*next/old;view.y=at[1]-(at[1]-view.y)*next/old;view.scale=next;if(next===1)view={scale:1,x:0,y:0};hovered='';cardAnchor=null;updateCard();render(0);}
+  $('zoom-in').onclick=()=>zoom(1.3);$('zoom-out').onclick=()=>zoom(1/1.3);$('reset').onclick=()=>{view={scale:1,x:0,y:0};clearState();};
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.001),screen(e));},{passive:false});
-  canvas.onpointerdown=e=>{drag=screen(e);moved=false;canvas.setPointerCapture(e.pointerId);};
-  canvas.onpointermove=e=>{if(!drag)return;const p=screen(e);if(Math.hypot(p[0]-drag[0],p[1]-drag[1])>2)moved=true;view.x+=p[0]-drag[0];view.y+=p[1]-drag[1];drag=p;render(0);};
-  canvas.onpointerup=e=>{if(!moved){const p=screen(e),x=(p[0]-view.x)/view.scale,y=(p[1]-view.y)/view.scale;select([...states].reverse().find(s=>inside(s,x,y))?.code||'');}drag=null;};canvas.onpointercancel=()=>drag=null;
-  reduced.addEventListener('change',e=>{paused=e.matches;motion();});
+  canvas.onpointerdown=e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    drag=screen(e);dragOrigin=drag;moved=false;canvas.setPointerCapture(e.pointerId);canvas.style.cursor='grabbing';
+  };
+  canvas.onpointermove=e=>{
+    if(!drag){if(e.pointerType!=='touch')hover(e);return;}
+    const p=screen(e);
+    if(Math.hypot(p[0]-dragOrigin[0],p[1]-dragOrigin[1])>5)moved=true;
+    if(moved){
+      view.x+=p[0]-drag[0];view.y+=p[1]-drag[1];hovered='';cardAnchor=null;updateCard();
+    }
+    drag=p;render(0);
+  };
+  canvas.onpointerup=e=>{
+    if(!drag)return;
+    if(!moved){
+      const code=stateAt(e),r=canvas.getBoundingClientRect();
+      cardAnchor=[e.clientX-r.left,e.clientY-r.top];
+      if(code&&code!==selected)select(code);else clearState();
+    }
+    drag=null;dragOrigin=null;canvas.style.cursor=selected?'pointer':'grab';
+  };
+  canvas.onpointerleave=()=>{if(!drag&&!selected){hovered='';updateCard();canvas.style.cursor='grab';}};
+  canvas.onpointercancel=()=>{drag=null;dragOrigin=null;hovered='';updateCard();canvas.style.cursor='grab';};
+  canvas.onlostpointercapture=()=>{drag=null;dragOrigin=null;};
+  function syncMotionPreference(){
+    // Read the current preference, including when a browser delays its change event.
+    if(motionPreference===reduced.matches)return;
+    motionPreference=reduced.matches;paused=motionPreference;motion();
+  }
+  reduced.addEventListener('change',syncMotionPreference);
   async function init(){try{
     const [geo,data]=await Promise.all(['../data/us_president_state_boundaries.geojson','../data/us_2024_people_delegations.json'].map(async url=>{const response=await fetch(url);if(!response.ok)throw Error(`Unable to load ${url}`);return response.json();}));
     delegations=data;states=geo.features.map(makeState).sort((a,b)=>a.name.localeCompare(b.name));
