@@ -1,0 +1,350 @@
+{
+  "snapshot": "2024 election outcome, including continuing Senate seats; not current membership",
+  "sources": {
+    "house": "https://history.house.gov/Congressional-Overview/Profiles/119th/",
+    "house_returns": "data/us_2024_house_fpp.csv",
+    "senate": "https://www.govinfo.gov/content/pkg/CCAL-119scal-2025-01-29/pdf/CCAL-119scal-2025-01-29-pt1.pdf",
+    "senate_returns": [
+      "data/us_2020_senate_state_fpp.csv",
+      "data/us_2022_senate_state_fpp.csv",
+      "data/us_2024_senate_state_fpp.csv"
+    ]
+  },
+  "house": {
+    "Alabama": {
+      "Republican": 5,
+      "Democratic": 2
+    },
+    "Alaska": {
+      "Republican": 1
+    },
+    "Arizona": {
+      "Republican": 6,
+      "Democratic": 3
+    },
+    "Arkansas": {
+      "Republican": 4
+    },
+    "California": {
+      "Democratic": 43,
+      "Republican": 9
+    },
+    "Colorado": {
+      "Democratic": 4,
+      "Republican": 4
+    },
+    "Connecticut": {
+      "Democratic": 5
+    },
+    "Delaware": {
+      "Democratic": 1
+    },
+    "Florida": {
+      "Democratic": 8,
+      "Republican": 20
+    },
+    "Georgia": {
+      "Republican": 9,
+      "Democratic": 5
+    },
+    "Hawaii": {
+      "Democratic": 2
+    },
+    "Idaho": {
+      "Republican": 2
+    },
+    "Illinois": {
+      "Democratic": 14,
+      "Republican": 3
+    },
+    "Indiana": {
+      "Democratic": 2,
+      "Republican": 7
+    },
+    "Iowa": {
+      "Republican": 4
+    },
+    "Kansas": {
+      "Republican": 3,
+      "Democratic": 1
+    },
+    "Kentucky": {
+      "Republican": 5,
+      "Democratic": 1
+    },
+    "Louisiana": {
+      "Republican": 4,
+      "Democratic": 2
+    },
+    "Maine": {
+      "Democratic": 2
+    },
+    "Maryland": {
+      "Republican": 1,
+      "Democratic": 7
+    },
+    "Massachusetts": {
+      "Democratic": 9
+    },
+    "Michigan": {
+      "Republican": 7,
+      "Democratic": 6
+    },
+    "Minnesota": {
+      "Republican": 4,
+      "Democratic": 4
+    },
+    "Mississippi": {
+      "Republican": 3,
+      "Democratic": 1
+    },
+    "Missouri": {
+      "Democratic": 2,
+      "Republican": 6
+    },
+    "Montana": {
+      "Republican": 2
+    },
+    "Nebraska": {
+      "Republican": 3
+    },
+    "Nevada": {
+      "Democratic": 3,
+      "Republican": 1
+    },
+    "New Hampshire": {
+      "Democratic": 2
+    },
+    "New Jersey": {
+      "Democratic": 9,
+      "Republican": 3
+    },
+    "New Mexico": {
+      "Democratic": 3
+    },
+    "New York": {
+      "Democratic": 19,
+      "Republican": 7
+    },
+    "North Carolina": {
+      "Republican": 10,
+      "Democratic": 4
+    },
+    "North Dakota": {
+      "Republican": 1
+    },
+    "Ohio": {
+      "Republican": 10,
+      "Democratic": 5
+    },
+    "Oklahoma": {
+      "Republican": 5
+    },
+    "Oregon": {
+      "Democratic": 5,
+      "Republican": 1
+    },
+    "Pennsylvania": {
+      "Republican": 10,
+      "Democratic": 7
+    },
+    "Rhode Island": {
+      "Democratic": 2
+    },
+    "South Carolina": {
+      "Republican": 6,
+      "Democratic": 1
+    },
+    "South Dakota": {
+      "Republican": 1
+    },
+    "Tennessee": {
+      "Republican": 8,
+      "Democratic": 1
+    },
+    "Texas": {
+      "Republican": 25,
+      "Democratic": 13
+    },
+    "Utah": {
+      "Republican": 4
+    },
+    "Vermont": {
+      "Democratic": 1
+    },
+    "Virginia": {
+      "Democratic": 6,
+      "Republican": 5
+    },
+    "Washington": {
+      "Democratic": 8,
+      "Republican": 2
+    },
+    "West Virginia": {
+      "Republican": 2
+    },
+    "Wisconsin": {
+      "Republican": 6,
+      "Democratic": 2
+    },
+    "Wyoming": {
+      "Republican": 1
+    }
+  },
+  "senate": {
+    "Alabama": {
+      "Republican": 2
+    },
+    "Alaska": {
+      "Republican": 2
+    },
+    "Arkansas": {
+      "Republican": 2
+    },
+    "Colorado": {
+      "Democratic": 2
+    },
+    "Delaware": {
+      "Democratic": 2
+    },
+    "Georgia": {
+      "Democratic": 2
+    },
+    "Idaho": {
+      "Republican": 2
+    },
+    "Illinois": {
+      "Democratic": 2
+    },
+    "Iowa": {
+      "Republican": 2
+    },
+    "Kansas": {
+      "Republican": 2
+    },
+    "Kentucky": {
+      "Republican": 2
+    },
+    "Louisiana": {
+      "Republican": 2
+    },
+    "Maine": {
+      "Republican": 1,
+      "Independent": 1
+    },
+    "Massachusetts": {
+      "Democratic": 2
+    },
+    "Michigan": {
+      "Democratic": 2
+    },
+    "Minnesota": {
+      "Democratic": 2
+    },
+    "Mississippi": {
+      "Republican": 2
+    },
+    "Montana": {
+      "Republican": 2
+    },
+    "Nebraska": {
+      "Republican": 2
+    },
+    "New Hampshire": {
+      "Democratic": 2
+    },
+    "New Jersey": {
+      "Democratic": 2
+    },
+    "New Mexico": {
+      "Democratic": 2
+    },
+    "North Carolina": {
+      "Republican": 2
+    },
+    "Oklahoma": {
+      "Republican": 2
+    },
+    "Oregon": {
+      "Democratic": 2
+    },
+    "Rhode Island": {
+      "Democratic": 2
+    },
+    "South Carolina": {
+      "Republican": 2
+    },
+    "South Dakota": {
+      "Republican": 2
+    },
+    "Tennessee": {
+      "Republican": 2
+    },
+    "Texas": {
+      "Republican": 2
+    },
+    "Virginia": {
+      "Democratic": 2
+    },
+    "West Virginia": {
+      "Republican": 2
+    },
+    "Wyoming": {
+      "Republican": 2
+    },
+    "Arizona": {
+      "Democratic": 2
+    },
+    "California": {
+      "Democratic": 2
+    },
+    "Connecticut": {
+      "Democratic": 2
+    },
+    "Florida": {
+      "Republican": 2
+    },
+    "Hawaii": {
+      "Democratic": 2
+    },
+    "Indiana": {
+      "Republican": 2
+    },
+    "Maryland": {
+      "Democratic": 2
+    },
+    "Missouri": {
+      "Republican": 2
+    },
+    "Nevada": {
+      "Democratic": 2
+    },
+    "New York": {
+      "Democratic": 2
+    },
+    "North Dakota": {
+      "Republican": 2
+    },
+    "Ohio": {
+      "Republican": 2
+    },
+    "Pennsylvania": {
+      "Democratic": 1,
+      "Republican": 1
+    },
+    "Utah": {
+      "Republican": 2
+    },
+    "Vermont": {
+      "Democratic": 1,
+      "Independent": 1
+    },
+    "Washington": {
+      "Democratic": 2
+    },
+    "Wisconsin": {
+      "Republican": 1,
+      "Democratic": 1
+    }
+  }
+}

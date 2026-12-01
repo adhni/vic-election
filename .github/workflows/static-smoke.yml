@@ -7,6 +7,26 @@ on:
       - main
 
 jobs:
+  electoral-people:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check people map and exact state containment
+        run: |
+          node --check app/electoral-people.js
+          node scripts/test_electoral_people.cjs
+      - name: Verify generated 2024 delegations
+        run: |
+          python scripts/build_electoral_people.py
+          git diff --exit-code -- data/us_2024_people_delegations.json
+
   explorer-ux:
     # Match the Ubuntu version supported by the pinned Playwright release.
     runs-on: ubuntu-24.04
