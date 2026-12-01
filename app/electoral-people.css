@@ -70,7 +70,7 @@ footer a { color: inherit; }
 .shirt-r { background: var(--shirt-r); }
 .shirt-d { background: var(--shirt-d); }
 .shirt-i { background: var(--shirt-i); }
-.state-card { position: absolute; z-index: 2; width: 268px; max-width: calc(100% - 24px); padding: 17px 18px 14px; border: 1px solid #cfdee4; border-radius: 10px; background: #fffffff5; box-shadow: 0 8px 30px #233e4f26; pointer-events: none; backdrop-filter: blur(10px); }
+.state-card { position: absolute; left: 0; top: 0; z-index: 2; width: 268px; max-width: calc(100% - 24px); padding: 17px 18px 14px; border: 1px solid #cfdee4; border-radius: 10px; background: #fffffff5; box-shadow: 0 8px 30px #233e4f26; pointer-events: none; backdrop-filter: blur(10px); }
 .state-card[hidden] { display: none; }
 .state-card.is-pinned { pointer-events: auto; border-color: #7b9cae; }
 .state-card-top { display: flex; justify-content: space-between; align-items: center; min-height: 24px; margin-bottom: 10px; color: #5d7884; font-size: .75rem; letter-spacing: 1.1px; }
@@ -121,5 +121,5 @@ footer a { color: inherit; }
   .map-wrap { aspect-ratio: auto; min-height: 0; }
   canvas { height: 300px; }
   .map-caption { top: 276px; bottom: auto; right: 12px; font-size: .625rem; }
-  .state-card { position: relative; left: auto !important; top: auto !important; width: calc(100% - 24px); max-width: none; margin: 0 12px 12px; box-shadow: 0 3px 12px #233e4f12; }
+  .state-card { position: relative; left: auto !important; top: auto !important; transform: none !important; width: calc(100% - 24px); max-width: none; margin: 0 12px 12px; box-shadow: 0 3px 12px #233e4f12; }
 }
