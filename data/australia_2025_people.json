@@ -1,0 +1,1052 @@
+{
+  "election": "Australian Federal 2025",
+  "total": 150,
+  "majority": 76,
+  "snapshot": "Final 2025 election outcome; not current membership",
+  "source": "https://results.aec.gov.au/31496/Website/HousePartyRepresentationLeading-31496.htm",
+  "source_files": {
+    "HouseMembersElectedDownload-31496.csv": "2bb8da54d136fcb93b2b775d59f0d234998583966e00d35645f4df8e4d38b32c",
+    "HousePartyRepresentationLeadingDownload-31496.csv": "b2d2584d5dbb128df7b5f11851757274867349dfd90b9190a0cca4bf95df7cee"
+  },
+  "source_note": "The archived party-summary CSV retains a stale 'Too close to attribute' row. Only named-party counts are used; all 150 named elected members reconcile with the repository results and the AEC final party table.",
+  "palette": {
+    "Australian Labor Party": {
+      "short": "Labor",
+      "color": "#c43e43",
+      "bloc": "Labor"
+    },
+    "Liberal": {
+      "short": "Liberal",
+      "color": "#24589b",
+      "bloc": "Coalition"
+    },
+    "Liberal National Party of Queensland": {
+      "short": "LNP",
+      "color": "#497db4",
+      "bloc": "Coalition"
+    },
+    "The Nationals": {
+      "short": "Nationals",
+      "color": "#183d70",
+      "bloc": "Coalition"
+    },
+    "Independent": {
+      "short": "Independent",
+      "color": "#008b91",
+      "bloc": "Independent"
+    },
+    "The Greens": {
+      "short": "Greens",
+      "color": "#398347",
+      "bloc": "Greens"
+    },
+    "Centre Alliance": {
+      "short": "Centre Alliance",
+      "color": "#d59021",
+      "bloc": "Centre Alliance"
+    },
+    "Katter's Australian Party (KAP)": {
+      "short": "Katter’s",
+      "color": "#8c509e",
+      "bloc": "Katter's Australian Party"
+    }
+  },
+  "totals": {
+    "Australian Labor Party": 94,
+    "Liberal": 18,
+    "Liberal National Party of Queensland": 16,
+    "Independent": 10,
+    "The Nationals": 9,
+    "Katter's Australian Party (KAP)": 1,
+    "Centre Alliance": 1,
+    "The Greens": 1
+  },
+  "regions": {
+    "NSW": {
+      "counts": {
+        "Australian Labor Party": 28,
+        "Liberal": 6,
+        "The Nationals": 6,
+        "Independent": 6
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Banks",
+          "division_id": 103,
+          "name": "Zhi SOON",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Barton",
+          "division_id": 104,
+          "name": "Ash AMBIHAIPAHAR",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bennelong",
+          "division_id": 105,
+          "name": "Jerome LAXALE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Berowra",
+          "division_id": 106,
+          "name": "Julian LEESER",
+          "party": "Liberal"
+        },
+        {
+          "division": "Blaxland",
+          "division_id": 107,
+          "name": "Jason CLARE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bradfield",
+          "division_id": 108,
+          "name": "Nicolette BOELE",
+          "party": "Independent"
+        },
+        {
+          "division": "Calare",
+          "division_id": 109,
+          "name": "Andrew GEE",
+          "party": "Independent"
+        },
+        {
+          "division": "Chifley",
+          "division_id": 111,
+          "name": "Ed HUSIC",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Cook",
+          "division_id": 112,
+          "name": "Simon KENNEDY",
+          "party": "Liberal"
+        },
+        {
+          "division": "Cowper",
+          "division_id": 113,
+          "name": "Pat CONAGHAN",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Cunningham",
+          "division_id": 114,
+          "name": "Alison BYRNES",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Dobell",
+          "division_id": 115,
+          "name": "Emma McBRIDE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Eden-Monaro",
+          "division_id": 117,
+          "name": "Kristy McBAIN",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Farrer",
+          "division_id": 118,
+          "name": "Sussan LEY",
+          "party": "Liberal"
+        },
+        {
+          "division": "Fowler",
+          "division_id": 119,
+          "name": "Dai LE",
+          "party": "Independent"
+        },
+        {
+          "division": "Gilmore",
+          "division_id": 120,
+          "name": "Fiona PHILLIPS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Grayndler",
+          "division_id": 121,
+          "name": "Anthony ALBANESE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Greenway",
+          "division_id": 122,
+          "name": "Michelle ROWLAND",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Hughes",
+          "division_id": 124,
+          "name": "David MONCRIEFF",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Hume",
+          "division_id": 125,
+          "name": "Angus TAYLOR",
+          "party": "Liberal"
+        },
+        {
+          "division": "Hunter",
+          "division_id": 126,
+          "name": "Dan REPACHOLI",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Kingsford Smith",
+          "division_id": 127,
+          "name": "Matt THISTLETHWAITE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Lindsay",
+          "division_id": 128,
+          "name": "Melissa McINTOSH",
+          "party": "Liberal"
+        },
+        {
+          "division": "Lyne",
+          "division_id": 130,
+          "name": "Alison PENFOLD",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Macarthur",
+          "division_id": 131,
+          "name": "Mike FREELANDER",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Mackellar",
+          "division_id": 132,
+          "name": "Sophie SCAMPS",
+          "party": "Independent"
+        },
+        {
+          "division": "Macquarie",
+          "division_id": 133,
+          "name": "Susan TEMPLEMAN",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "McMahon",
+          "division_id": 315,
+          "name": "Chris BOWEN",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Mitchell",
+          "division_id": 134,
+          "name": "Alex HAWKE",
+          "party": "Liberal"
+        },
+        {
+          "division": "New England",
+          "division_id": 135,
+          "name": "Barnaby JOYCE",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Newcastle",
+          "division_id": 136,
+          "name": "Sharon CLAYDON",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Page",
+          "division_id": 138,
+          "name": "Kevin HOGAN",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Parkes",
+          "division_id": 139,
+          "name": "Jamie CHAFFEY",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Parramatta",
+          "division_id": 140,
+          "name": "Andrew CHARLTON",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Paterson",
+          "division_id": 249,
+          "name": "Meryl SWANSON",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Reid",
+          "division_id": 144,
+          "name": "Sally SITOU",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Richmond",
+          "division_id": 145,
+          "name": "Justine ELLIOT",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Riverina",
+          "division_id": 250,
+          "name": "Michael McCORMACK",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Robertson",
+          "division_id": 146,
+          "name": "Gordon REID",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Shortland",
+          "division_id": 148,
+          "name": "Pat CONROY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Sydney",
+          "division_id": 149,
+          "name": "Tanya PLIBERSEK",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Warringah",
+          "division_id": 151,
+          "name": "Zali STEGGALL",
+          "party": "Independent"
+        },
+        {
+          "division": "Watson",
+          "division_id": 251,
+          "name": "Tony BURKE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Wentworth",
+          "division_id": 152,
+          "name": "Allegra SPENDER",
+          "party": "Independent"
+        },
+        {
+          "division": "Werriwa",
+          "division_id": 153,
+          "name": "Anne Maree STANLEY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Whitlam",
+          "division_id": 150,
+          "name": "Carol BERRY",
+          "party": "Australian Labor Party"
+        }
+      ]
+    },
+    "VIC": {
+      "counts": {
+        "Australian Labor Party": 27,
+        "Liberal": 6,
+        "The Nationals": 3,
+        "Independent": 2
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Aston",
+          "division_id": 197,
+          "name": "Mary DOYLE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Ballarat",
+          "division_id": 198,
+          "name": "Catherine KING",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bendigo",
+          "division_id": 200,
+          "name": "Lisa CHESTERS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bruce",
+          "division_id": 201,
+          "name": "Julian HILL",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Calwell",
+          "division_id": 203,
+          "name": "Basem ABDO",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Casey",
+          "division_id": 204,
+          "name": "Aaron VIOLI",
+          "party": "Liberal"
+        },
+        {
+          "division": "Chisholm",
+          "division_id": 205,
+          "name": "Carina GARLAND",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Cooper",
+          "division_id": 320,
+          "name": "Ged KEARNEY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Corangamite",
+          "division_id": 328,
+          "name": "Libby COKER",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Corio",
+          "division_id": 208,
+          "name": "Richard MARLES",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Deakin",
+          "division_id": 209,
+          "name": "Matt GREGG",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Dunkley",
+          "division_id": 210,
+          "name": "Jodie BELYEA",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Flinders",
+          "division_id": 211,
+          "name": "Zoe McKENZIE",
+          "party": "Liberal"
+        },
+        {
+          "division": "Fraser",
+          "division_id": 321,
+          "name": "Daniel MULINO",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Gellibrand",
+          "division_id": 212,
+          "name": "Tim WATTS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Gippsland",
+          "division_id": 213,
+          "name": "Darren CHESTER",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Goldstein",
+          "division_id": 214,
+          "name": "Tim WILSON",
+          "party": "Liberal"
+        },
+        {
+          "division": "Gorton",
+          "division_id": 309,
+          "name": "Alice JORDAN-BAIRD",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Hawke",
+          "division_id": 326,
+          "name": "Sam RAE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Holt",
+          "division_id": 216,
+          "name": "Cassandra FERNANDO",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Hotham",
+          "division_id": 217,
+          "name": "Clare O'NEIL",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Indi",
+          "division_id": 218,
+          "name": "Helen HAINES",
+          "party": "Independent"
+        },
+        {
+          "division": "Isaacs",
+          "division_id": 219,
+          "name": "Mark DREYFUS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Jagajaga",
+          "division_id": 220,
+          "name": "Kate THWAITES",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Kooyong",
+          "division_id": 221,
+          "name": "Monique RYAN",
+          "party": "Independent"
+        },
+        {
+          "division": "La Trobe",
+          "division_id": 223,
+          "name": "Jason WOOD",
+          "party": "Liberal"
+        },
+        {
+          "division": "Lalor",
+          "division_id": 222,
+          "name": "Joanne RYAN",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Macnamara",
+          "division_id": 322,
+          "name": "Josh BURNS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Mallee",
+          "division_id": 224,
+          "name": "Anne WEBSTER",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Maribyrnong",
+          "division_id": 225,
+          "name": "Jo BRISKEY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "McEwen",
+          "division_id": 226,
+          "name": "Rob MITCHELL",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Melbourne",
+          "division_id": 228,
+          "name": "Sarah WITTY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Menzies",
+          "division_id": 229,
+          "name": "Gabriel NG",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Monash",
+          "division_id": 323,
+          "name": "Mary ALDRED",
+          "party": "Liberal"
+        },
+        {
+          "division": "Nicholls",
+          "division_id": 324,
+          "name": "Sam BIRRELL",
+          "party": "The Nationals"
+        },
+        {
+          "division": "Scullin",
+          "division_id": 232,
+          "name": "Andrew GILES",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Wannon",
+          "division_id": 233,
+          "name": "Dan TEHAN",
+          "party": "Liberal"
+        },
+        {
+          "division": "Wills",
+          "division_id": 234,
+          "name": "Peter KHALIL",
+          "party": "Australian Labor Party"
+        }
+      ]
+    },
+    "QLD": {
+      "counts": {
+        "Australian Labor Party": 12,
+        "Liberal National Party of Queensland": 16,
+        "The Greens": 1,
+        "Katter's Australian Party (KAP)": 1
+      },
+      "leader": "Coalition",
+      "fill": "#88aac9",
+      "members": [
+        {
+          "division": "Blair",
+          "division_id": 304,
+          "name": "Shayne NEUMANN",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bonner",
+          "division_id": 310,
+          "name": "Kara COOK",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bowman",
+          "division_id": 155,
+          "name": "Henry PIKE",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Brisbane",
+          "division_id": 156,
+          "name": "Madonna JARRETT",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Capricornia",
+          "division_id": 157,
+          "name": "Michelle LANDRY",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Dawson",
+          "division_id": 158,
+          "name": "Andrew WILLCOX",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Dickson",
+          "division_id": 252,
+          "name": "Ali FRANCE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Fadden",
+          "division_id": 159,
+          "name": "Cameron CALDWELL",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Fairfax",
+          "division_id": 160,
+          "name": "Ted O'BRIEN",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Fisher",
+          "division_id": 161,
+          "name": "Andrew WALLACE",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Flynn",
+          "division_id": 311,
+          "name": "Colin BOYCE",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Forde",
+          "division_id": 162,
+          "name": "Rowan HOLZBERGER",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Griffith",
+          "division_id": 163,
+          "name": "Renee COFFEY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Groom",
+          "division_id": 164,
+          "name": "Garth HAMILTON",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Herbert",
+          "division_id": 165,
+          "name": "Phillip THOMPSON",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Hinkler",
+          "division_id": 166,
+          "name": "David BATT",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Kennedy",
+          "division_id": 167,
+          "name": "Bob KATTER",
+          "party": "Katter's Australian Party (KAP)"
+        },
+        {
+          "division": "Leichhardt",
+          "division_id": 168,
+          "name": "Matt SMITH",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Lilley",
+          "division_id": 169,
+          "name": "Anika WELLS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Longman",
+          "division_id": 302,
+          "name": "Terry YOUNG",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Maranoa",
+          "division_id": 170,
+          "name": "David LITTLEPROUD",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "McPherson",
+          "division_id": 171,
+          "name": "Leon REBELLO",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Moncrieff",
+          "division_id": 172,
+          "name": "Angie BELL",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Moreton",
+          "division_id": 173,
+          "name": "Julie-Ann CAMPBELL",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Oxley",
+          "division_id": 174,
+          "name": "Milton DICK",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Petrie",
+          "division_id": 175,
+          "name": "Emma COMER",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Rankin",
+          "division_id": 176,
+          "name": "Jim CHALMERS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Ryan",
+          "division_id": 177,
+          "name": "Elizabeth WATSON-BROWN",
+          "party": "The Greens"
+        },
+        {
+          "division": "Wide Bay",
+          "division_id": 178,
+          "name": "Llew O'BRIEN",
+          "party": "Liberal National Party of Queensland"
+        },
+        {
+          "division": "Wright",
+          "division_id": 316,
+          "name": "Scott BUCHHOLZ",
+          "party": "Liberal National Party of Queensland"
+        }
+      ]
+    },
+    "WA": {
+      "counts": {
+        "Australian Labor Party": 11,
+        "Liberal": 4,
+        "Independent": 1
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Brand",
+          "division_id": 235,
+          "name": "Madeleine KING",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Bullwinkel",
+          "division_id": 329,
+          "name": "Trish COOK",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Burt",
+          "division_id": 317,
+          "name": "Matt KEOGH",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Canning",
+          "division_id": 236,
+          "name": "Andrew HASTIE",
+          "party": "Liberal"
+        },
+        {
+          "division": "Cowan",
+          "division_id": 237,
+          "name": "Anne ALY",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Curtin",
+          "division_id": 238,
+          "name": "Kate CHANEY",
+          "party": "Independent"
+        },
+        {
+          "division": "Durack",
+          "division_id": 312,
+          "name": "Melissa PRICE",
+          "party": "Liberal"
+        },
+        {
+          "division": "Forrest",
+          "division_id": 239,
+          "name": "Ben SMALL",
+          "party": "Liberal"
+        },
+        {
+          "division": "Fremantle",
+          "division_id": 240,
+          "name": "Josh WILSON",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Hasluck",
+          "division_id": 305,
+          "name": "Tania LAWRENCE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Moore",
+          "division_id": 242,
+          "name": "Tom FRENCH",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "O'Connor",
+          "division_id": 243,
+          "name": "Rick WILSON",
+          "party": "Liberal"
+        },
+        {
+          "division": "Pearce",
+          "division_id": 244,
+          "name": "Tracey ROBERTS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Perth",
+          "division_id": 245,
+          "name": "Patrick GORMAN",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Swan",
+          "division_id": 247,
+          "name": "Zaneta MASCARENHAS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Tangney",
+          "division_id": 248,
+          "name": "Sam LIM",
+          "party": "Australian Labor Party"
+        }
+      ]
+    },
+    "SA": {
+      "counts": {
+        "Australian Labor Party": 7,
+        "Liberal": 2,
+        "Centre Alliance": 1
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Adelaide",
+          "division_id": 179,
+          "name": "Steve GEORGANAS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Barker",
+          "division_id": 180,
+          "name": "Tony PASIN",
+          "party": "Liberal"
+        },
+        {
+          "division": "Boothby",
+          "division_id": 182,
+          "name": "Louise MILLER-FROST",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Grey",
+          "division_id": 183,
+          "name": "Tom VENNING",
+          "party": "Liberal"
+        },
+        {
+          "division": "Hindmarsh",
+          "division_id": 185,
+          "name": "Mark BUTLER",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Kingston",
+          "division_id": 186,
+          "name": "Amanda RISHWORTH",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Makin",
+          "division_id": 187,
+          "name": "Tony ZAPPIA",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Mayo",
+          "division_id": 188,
+          "name": "Rebekha SHARKIE",
+          "party": "Centre Alliance"
+        },
+        {
+          "division": "Spence",
+          "division_id": 325,
+          "name": "Matt BURNELL",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Sturt",
+          "division_id": 190,
+          "name": "Claire CLUTTERHAM",
+          "party": "Australian Labor Party"
+        }
+      ]
+    },
+    "TAS": {
+      "counts": {
+        "Australian Labor Party": 4,
+        "Independent": 1
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Bass",
+          "division_id": 192,
+          "name": "Jess TEESDALE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Braddon",
+          "division_id": 193,
+          "name": "Anne URQUHART",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Clark",
+          "division_id": 319,
+          "name": "Andrew WILKIE",
+          "party": "Independent"
+        },
+        {
+          "division": "Franklin",
+          "division_id": 195,
+          "name": "Julie COLLINS",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Lyons",
+          "division_id": 196,
+          "name": "Rebecca WHITE",
+          "party": "Australian Labor Party"
+        }
+      ]
+    },
+    "ACT": {
+      "counts": {
+        "Australian Labor Party": 3
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Bean",
+          "division_id": 318,
+          "name": "David SMITH",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Canberra",
+          "division_id": 101,
+          "name": "Alicia PAYNE",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Fenner",
+          "division_id": 102,
+          "name": "Andrew LEIGH",
+          "party": "Australian Labor Party"
+        }
+      ]
+    },
+    "NT": {
+      "counts": {
+        "Australian Labor Party": 2
+      },
+      "leader": "Labor",
+      "fill": "#d28d83",
+      "members": [
+        {
+          "division": "Lingiari",
+          "division_id": 306,
+          "name": "Marion SCRYMGOUR",
+          "party": "Australian Labor Party"
+        },
+        {
+          "division": "Solomon",
+          "division_id": 307,
+          "name": "Luke John GOSLING",
+          "party": "Australian Labor Party"
+        }
+      ]
+    }
+  }
+}

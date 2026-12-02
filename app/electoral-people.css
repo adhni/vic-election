@@ -80,16 +80,16 @@ footer a { color: inherit; }
 .state-card-heading h2 { font-size: 25px; margin: 0; letter-spacing: -.4px; }
 #card-code { font-size: .75rem; font-weight: 600; color: #69838f; }
 .card-winner { font-size: .8125rem; color: #536b76; margin: 8px 0 16px; }
-.card-winner::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: #d28d83; }
+.card-winner::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--region-color, #d28d83); }
 .card-winner[data-party=Democratic]::before { background: #88aac9; }
 .card-delegation { display: flex; align-items: baseline; gap: 8px; padding-top: 12px; border-top: 1px solid #e2eaee; }
 .card-delegation strong { font-size: 32px; line-height: 1.1; font-weight: 500; letter-spacing: -1px; }
 .card-delegation > span { font-size: .875rem; color: #536b76; }
 .card-parties { margin-top: 12px; }
 .card-party { display: flex; justify-content: space-between; align-items: center; margin-top: 9px; font-size: .875rem; }
-.card-party span::before { content: ''; display: inline-block; width: 9px; height: 11px; border-radius: 2px; margin-right: 8px; background: var(--shirt-r); }
-.card-party[data-party=Democratic] span::before { background: var(--shirt-d); }
-.card-party[data-party=Independent] span::before { background: var(--shirt-i); }
+.card-party span::before { content: ''; display: inline-block; width: 9px; height: 11px; border-radius: 2px; margin-right: 8px; background: var(--party-color, var(--shirt-r)); }
+.card-party[data-party=Democratic] span::before { background: var(--party-color, var(--shirt-d)); }
+.card-party[data-party=Independent] span::before { background: var(--party-color, var(--shirt-i)); }
 .card-party strong { font-weight: 600; }
 .card-parties > p { font-size: .875rem; line-height: 1.5; color: #536b76; }
 .card-hint { margin: 15px 0 0; padding-top: 12px; border-top: 1px solid #e2eaee; font-size: .75rem; color: #637c88; line-height: 1.5; }
@@ -123,3 +123,6 @@ footer a { color: inherit; }
   .map-caption { top: 276px; bottom: auto; right: 12px; font-size: .625rem; }
   .state-card { position: relative; left: auto !important; top: auto !important; transform: none !important; width: calc(100% - 24px); max-width: none; margin: 0 12px 12px; box-shadow: 0 3px 12px #233e4f12; }
 }
+
+.people-country-nav{display:flex;gap:16px;align-items:center;font-size:.8125rem;letter-spacing:0}.people-country-nav a{color:#536b76;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}.people-country-nav a[aria-current=page]{color:#183d50;border-color:#183d50}.people-country-nav a:hover{color:#1562bf}.crossbench-total{grid-column:1/-1;text-align:right;color:#536b76;font-size:.875rem;line-height:1.5}.shirt-legend>span{display:inline-flex;gap:6px;align-items:center}.shirt-legend{flex-wrap:wrap;row-gap:10px}.back-to-results{display:inline-block;font-size:.875rem;color:#285974;margin-top:14px}body[data-election="australia-2025"] .map-bottom{gap:14px}body[data-election="australia-2025"] .shirt-legend{flex:1 1 420px;justify-content:center}body[data-election="australia-2025"] .card-party{font-size:.8125rem}
+@media(max-width:760px){.people-country-nav{gap:10px;font-size:.75rem}.crossbench-total{font-size:.8125rem}body[data-election="australia-2025"] .shirt-legend{justify-content:flex-start;flex-basis:100%}}

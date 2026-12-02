@@ -22,10 +22,12 @@ jobs:
         run: |
           node --check app/electoral-people.js
           node scripts/test_electoral_people.cjs
+          node scripts/test_electoral_people.cjs --australia
       - name: Verify generated 2024 delegations
         run: |
           python scripts/build_electoral_people.py
           git diff --exit-code -- data/us_2024_people_delegations.json
+          python scripts/build_australia_people.py --check
 
   explorer-ux:
     # Match the Ubuntu version supported by the pinned Playwright release.
