@@ -1555,6 +1555,8 @@
       <section id="stateSummary" class="state-summary" aria-label="Election summary"></section>
       <p id="stateClusteringEntry" class="hidden"><a href="state-clusters.html">Compare states</a> · <a href="county-clusters.html">Compare counties</a> · <a href="county-dots.html">County dots</a> · voting histories, 2008–2024</p>
 
+      <p id="peopleViewEntry" class="hidden"><a id="peopleViewLink" href="australia-people.html">Explore people map</a> · One person per seat or electoral vote</p>
+
       <div id="houseViewControls" class="house-view-controls hidden" role="group" aria-label="Election analysis view">
         <button id="houseResultsView" type="button" aria-pressed="true">Results</button>
         <button id="houseDemographicsView" type="button" aria-pressed="false" aria-controls="houseDemographicsPanel">Demographics</button>
@@ -10168,6 +10170,11 @@
     }
 
     function updateElectionSpecificUi() {
+      const peopleViews={"federal-2025-au":"australia-people.html","us-president-2024":"electoral-people.html?view=president","us-house-2024":"electoral-people.html?view=house","us-senate-2024":"electoral-people.html?view=senate"};
+      const peopleUrl=peopleViews[activeElectionYear];
+      document.getElementById("peopleViewEntry").classList.toggle("hidden",!peopleUrl);
+      document.getElementById("peopleViewLink").href=peopleUrl||"australia-people.html";
+
       document.getElementById("stateClusteringEntry").classList.toggle("hidden", !/^us-president-(2008|2012|2016|2020|2024)$/.test(activeElectionYear));
       const fpp = isFppElection();
       const mmp = isMmpElection();
