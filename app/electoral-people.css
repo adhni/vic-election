@@ -126,3 +126,55 @@ footer a { color: inherit; }
 
 .people-country-nav{display:flex;gap:16px;align-items:center;font-size:.8125rem;letter-spacing:0}.people-country-nav a{color:#536b76;text-decoration:none;padding-bottom:4px;border-bottom:2px solid transparent}.people-country-nav a[aria-current=page]{color:#183d50;border-color:#183d50}.people-country-nav a:hover{color:#1562bf}.crossbench-total{grid-column:1/-1;text-align:right;color:#536b76;font-size:.875rem;line-height:1.5}.shirt-legend>span{display:inline-flex;gap:6px;align-items:center}.shirt-legend{flex-wrap:wrap;row-gap:10px}.back-to-results{display:inline-block;font-size:.875rem;color:#285974;margin-top:14px}body[data-election="australia-2025"] .map-bottom{gap:14px}body[data-election="australia-2025"] .shirt-legend{flex:1 1 420px;justify-content:center}body[data-election="australia-2025"] .card-party{font-size:.8125rem}
 @media(max-width:760px){.people-country-nav{gap:10px;font-size:.75rem}.crossbench-total{font-size:.8125rem}body[data-election="australia-2025"] .shirt-legend{justify-content:flex-start;flex-basis:100%}}
+
+/* Keep the Australian map close to the headline, especially on a phone. */
+body[data-election="australia-2025"] label[for="view"] { display: none; }
+body[data-election="australia-2025"] .view-picker { margin: 12px 0; }
+body[data-geography="district"] .map-caption { max-width: 220px; text-align: right; font-size: .625rem; }
+@media (max-width: 760px) {
+  body[data-election="australia-2025"] .intro { gap: 18px; padding: 20px 0; }
+  body[data-election="australia-2025"] .intro .eyebrow { margin: 0 0 10px; }
+  body[data-election="australia-2025"] .view-picker { flex-direction: row; align-items: center; }
+  body[data-election="australia-2025"] .view-picker select { width: auto; flex: 1; }
+  body[data-election="australia-2025"] h1 { margin: 14px 0 10px; font-size: 34px; }
+  body[data-election="australia-2025"] .dek { font-size: .875rem; line-height: 1.5; }
+  body[data-election="australia-2025"] .back-to-results { margin-top: 8px; }
+  body[data-election="australia-2025"] .candidate strong { font-size: 38px; }
+  body[data-election="australia-2025"] .candidate span { font-size: 16px; }
+  body[data-election="australia-2025"] .candidate small { display: none; }
+  body[data-election="australia-2025"] .totals { gap: 6px; }
+  body[data-election="australia-2025"] .crossbench-total { font-size: .75rem; }
+  body[data-geography="district"] canvas { height: 440px; }
+  body[data-geography="district"] .map-caption { top: 398px; line-height: 1.4; }
+  body[data-election="australia-2025"] .toolbar { gap: 4px; }
+  body[data-election="australia-2025"] .live { font-size: .625rem; }
+}
+
+.figure-tip { position: absolute; left: 0; top: 0; padding: 7px 10px; border: 1px solid #cbdbe2; border-radius: 5px; background: #fff; color: #244653; font-size: .875rem; box-shadow: 0 3px 10px #233e4f15; pointer-events: none; z-index: 3; white-space: nowrap; }
+.figure-tip[hidden] { display: none; }
+.map-method summary { cursor: pointer; color: #536872; font-size: .875rem; }
+.map-method .note { margin-top: 12px !important; }
+@media (max-width: 760px) {
+  body[data-election="australia-2025"] .intro { gap: 12px; padding: 14px 0; }
+  body[data-election="australia-2025"] .intro .eyebrow { display: none; }
+  body[data-election="australia-2025"] .view-picker { margin: 4px 0 10px; }
+  body[data-election="australia-2025"] h1 { font-size: 30px; margin: 8px 0; }
+  body[data-election="australia-2025"] .dek { margin: 0; }
+  body[data-election="australia-2025"] .back-to-results { font-size: .8125rem; margin-top: 6px; }
+  body[data-election="australia-2025"] .candidate strong { font-size: 32px; }
+  body[data-election="australia-2025"] .crossbench-total { font-size: .75rem; }
+  body[data-geography="district"] .details #state-detail { display: none; }
+}
+
+@media (max-width:760px) {
+  body[data-geography="district"] .map-caption { position: static; max-width: none; padding: 8px 12px; background: #edf3f5; text-align: left; }
+}
+
+/* The district geography is a separate composited layer; moving the camera does
+   not repaint thousands of coast segments or copy a full canvas every frame. */
+.map-background { position: absolute; top: 0; left: 0; width: 100%; overflow: hidden; pointer-events: none; }
+.map-background[hidden] { display: none; }
+.map-background svg { display: block; transform-origin: 0 0; will-change: transform; }
+#map { position: relative; z-index: 1; }
+#loading { z-index: 4; }
+.map-caption { z-index: 1; }

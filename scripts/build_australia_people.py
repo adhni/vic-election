@@ -46,6 +46,9 @@ def build():
         assert m['StateAb'] in REGION_TOTALS and m['PartyNm'] in palette
         s = summary[m['DivisionNm']]
         assert s['elected_party'] == m['PartyNm'], m['DivisionNm']
+        assert s['winner'] == s['elected_member'], m['DivisionNm']
+        assert int(s['winner_final_votes']) + int(s['runner_up_final_votes']) == int(s['formal_votes']), m['DivisionNm']
+        assert int(s['final_margin']) == int(s['winner_final_votes']) - int(s['runner_up_final_votes']), m['DivisionNm']
         assert s['elected_member'] == f"{m['Surname']}, {m['GivenNm']}", m['DivisionNm']
     totals = Counter(m['PartyNm'] for m in members)
     assert list(totals[name] for name, *_ in PARTIES) == [94, 18, 16, 9, 10, 1, 1, 1]
@@ -66,7 +69,9 @@ def build():
             'counts': {party: counts[party] for party in palette if counts[party]},
             'leader': leader,
             'fill': {'Labor': '#d28d83', 'Coalition': '#88aac9'}.get(leader, '#b4c3c8'),
-            'members': [{'division': m['DivisionNm'], 'division_id': int(m['DivisionID']), 'name': f"{m['GivenNm']} {m['Surname']}", 'party': m['PartyNm']} for m in sorted(rows, key=lambda m: m['DivisionNm'])],
+            'members': [{'division': m['DivisionNm'], 'division_id': int(m['DivisionID']), 'name': f"{m['GivenNm']} {m['Surname']}", 'party': m['PartyNm'],
+                         'final_share': round(int(summary[m['DivisionNm']]['winner_final_votes']) / int(summary[m['DivisionNm']]['formal_votes']) * 100, 3),
+                         'lead_pct': round(int(summary[m['DivisionNm']]['final_margin']) / int(summary[m['DivisionNm']]['formal_votes']) * 100, 3)} for m in sorted(rows, key=lambda m: m['DivisionNm'])],
         }
     return {
         'election': 'Australian Federal 2025', 'total': 150, 'majority': 76,

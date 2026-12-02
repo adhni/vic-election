@@ -28,6 +28,7 @@ jobs:
           python scripts/build_electoral_people.py
           git diff --exit-code -- data/us_2024_people_delegations.json
           python scripts/build_australia_people.py --check
+          python scripts/build_australia_people_boundaries.py --check
 
   explorer-ux:
     # Match the Ubuntu version supported by the pinned Playwright release.
